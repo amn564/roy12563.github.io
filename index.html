@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Lili ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff0f3;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        #container {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.25);
+            z-index: 10;
+            text-align: center;
+            border: 2px solid #ffccd5;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.7rem;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            min-height: 160px;
+            position: relative;
+        }
+
+        button {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 85%;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+            top: 80px;
+        }
+
+        /* Floating Balloon Hearts */
+        .balloon {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+        }
+
+        .hidden { display: none; }
+
+        .success-content {
+            animation: heartBeat 1.2s infinite ease-in-out;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        strong { color: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="quiz">
+            <h1>Will you be my Valentine, Lili? ❤️</h1>
+            <div class="btn-group">
+                <button id="yesBtn" onclick="celebrate()">YES!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="message" class="hidden">
+            <div class="success-content">
+                <h1>I knew you'd say yes, Lili! 😉</h1>
+                <p style="color: #555; font-size: 1.1rem; line-height: 1.6;">
+                    Let's celebrate today at:<br><br>
+                    <strong>The Grand Hotel Terrace</strong><br>
+                    at <strong>7:30 PM</strong><br><br>
+                    Can't wait! ❤️🌹
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const quiz = document.getElementById('quiz');
+        const message = document.getElementById('message');
+
+        function moveButton() {
+            // Screen boundaries with margin to prevent button hiding under corners
+            const margin = 60;
+            const maxX = window.innerWidth - noBtn.offsetWidth - margin;
+            const maxY = window.innerHeight - noBtn.offsetHeight - margin;
+            
+            const randomX = Math.max(margin, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(margin, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Both touch and mouse events for the "No" button
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+        noBtn.addEventListener('mouseover', moveButton);
+
+        function celebrate() {
+            quiz.classList.add('hidden');
+            message.classList.remove('hidden');
+            // Change background slightly on success
+            document.body.style.backgroundColor = "#ffdae0";
+        }
+
+        // Heart Balloon generator
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            // Alternating between heart and balloon emoji
+            balloon.innerHTML = Math.random() > 0.5 ? '🎈' : '❤️';
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            balloon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            
+            document.body.appendChild(balloon);
+            
+            setTimeout(() => balloon.remove(), 6000);
+        }
+
+        setInterval(createBalloon, 400);
+    </script>
+</body>
+</html>
